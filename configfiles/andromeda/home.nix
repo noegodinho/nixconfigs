@@ -3,7 +3,7 @@
     (import (builtins.fetchGit {
       url = "https://github.com/nix-community/nix-vscode-extensions";
       ref = "refs/heads/master";
-      rev = "f80658b487635b3e7156ad61606033f0dc5316bf";
+      rev = "66aeb00dbf70ce532322ca13049c21f1ae646313";
     })).extensions.${stdenv.hostPlatform.system};
 in {
   imports = [
