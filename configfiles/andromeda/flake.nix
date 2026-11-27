@@ -16,13 +16,6 @@
     };
 
     weathr.url = "github:Veirt/weathr";
-
-    hyprland.url = "github:hyprwm/Hyprland";
-    hyprland-plugins = {
-      url = "github:hyprwm/hyprland-plugins";
-      inputs.hyprland.follows = "hyprland";
-    };
-
     thyx.url = "github:rccyx/thyx";
 
     # nix-vscode-extensions = {
@@ -30,7 +23,7 @@
     # };
   };
 
-  outputs = {self, nixpkgs, nixpkgs-unstable, home-manager, solaar, weathr, hyprland, thyx, ...} @ inputs: let #, nix-matlab, nix-vscode-extensions, ...} @ inputs: let
+  outputs = {self, nixpkgs, nixpkgs-unstable, home-manager, solaar, weathr, thyx, ...} @ inputs: let #, nix-matlab, nix-vscode-extensions, ...} @ inputs: let
     stdenv.hostPlatform.system = "x86_64-linux";
     
     unstable = import nixpkgs-unstable {
