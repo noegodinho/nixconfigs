@@ -1,4 +1,4 @@
-{ inputs, pkgs, nixpkgs-unstable, ... }:
+{ pkgs, nixpkgs-unstable, ... }:
 let
   papercutClient = pkgs.callPackage ./papercut.nix { };
 in
@@ -55,10 +55,7 @@ in
       enable = true;
       withUWSM = true; # recommended for most users
       xwayland.enable = true; # Xwayland can be disabled.
-      
-      # Use the package from the flake input
-      # package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-      # portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+
       package = pkgs.hyprland;
       portalPackage = pkgs.xdg-desktop-portal-hyprland;
     };

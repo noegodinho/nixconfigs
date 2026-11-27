@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, user, ... }: let
+{ config, pkgs, user, ... }: let
   power-toggle = pkgs.writeShellScriptBin "power-toggle" ''
     # Get the current profile from power-profiles-daemon
     CURRENT_PROFILE=$(powerprofilesctl get)
@@ -100,10 +100,6 @@
     fi
   '';
 in {
-  imports = [
-    inputs.hyprland.homeManagerModules.default
-  ];
-
   home.pointerCursor = {
     gtk.enable = true;
     x11.enable = true;
