@@ -1,17 +1,10 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    
-    solaar = {
-      url = "https://flakehub.com/f/Svenum/Solaar-Flake/*.tar.gz"; # For latest stable version
-      # url = "github:Svenum/Solaar-Flake/1.1.13"; # uncomment line for version 1.1.13
-      # url = "github:Svenum/Solaar-Flake/main; # Uncomment line for latest unstable version
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -23,7 +16,7 @@
     # };
   };
 
-  outputs = {self, nixpkgs, nixpkgs-unstable, home-manager, solaar, weathr, thyx, ...} @ inputs: let #, nix-matlab, nix-vscode-extensions, ...} @ inputs: let
+  outputs = {self, nixpkgs, nixpkgs-unstable, home-manager, weathr, thyx, ...} @ inputs: let #, nix-matlab, nix-vscode-extensions, ...} @ inputs: let
     stdenv.hostPlatform.system = "x86_64-linux";
     
     unstable = import nixpkgs-unstable {
@@ -54,7 +47,6 @@
           };
           home-manager.users.${user} = import ./home.nix;
         }
-        solaar.nixosModules.default
         thyx.nixosModules.default
         {
           services.displayManager.sddm.thyx.enable = true;
