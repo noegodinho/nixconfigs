@@ -68,18 +68,19 @@ in
       ];
     };
 
-    # To use here in 26.11
     # "Driver" for MX Master 3S
-    /*solaar = {
+    solaar = {
       enable = true;
       package = nixpkgs-unstable.legacyPackages."${pkgs.stdenv.hostPlatform.system}".solaar;
-      # Show the window on startup (show, *hide*, only [window only])
-      window = "hide";
-      # Which battery icons to use (*regular*, symbolic, solaar)
-      batteryIcons = "regular";
-      # Extra arguments to pass to solaar on startup
-      extraArgs = "";
-    };*/
+      userService = {
+        # Show the window on startup (show, *hide*, only [window only])
+        window = "hide";
+        # Which battery icons to use (*regular*, symbolic, solaar)
+        batteryIcons = "regular";
+        # Extra arguments to pass to solaar on startup
+        extraArgs = "";
+      };
+    };
 
     # Enable zsh
     zsh.enable = true;
@@ -149,8 +150,6 @@ in
       gst_all_1.gst-plugins-ugly
       # Plugins to reuse ffmpeg to play almost every video format
       gst_all_1.gst-libav
-      # Support the Video Audio (Hardware) Acceleration API
-      gst_all_1.gst-vaapi
 
       nixpkgs-unstable.legacyPackages."${pkgs.stdenv.hostPlatform.system}".libinput
 
@@ -161,6 +160,8 @@ in
 
       wireguard-tools
       openresolv
+
+      pipewire.jack
     ];
   };
 
