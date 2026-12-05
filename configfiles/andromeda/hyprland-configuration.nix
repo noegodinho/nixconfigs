@@ -170,7 +170,6 @@ in {
     package = null;
     portalPackage = null;
 
-    # configType = "hyprlang";
     configType = "lua";
     extraConfig = builtins.readFile ./hyprland.lua;
 
