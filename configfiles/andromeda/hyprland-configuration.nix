@@ -101,6 +101,7 @@
   '';
 in {
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     x11.enable = true;
     package = pkgs.bibata-cursors;
@@ -157,6 +158,8 @@ in {
     };
   };
 
+  services.polkit-gnome.enable = true;
+
   wayland.windowManager.hyprland = {
     # Whether to enable Hyprland wayland compositor
     enable = true;
@@ -167,8 +170,9 @@ in {
     package = null;
     portalPackage = null;
 
-    configType = "hyprlang";
-    # configType = "lua";
+    # configType = "hyprlang";
+    configType = "lua";
+    extraConfig = builtins.readFile ./hyprland.lua;
 
     # Whether to enable XWayland
     xwayland = {
@@ -182,7 +186,7 @@ in {
     };
 
     settings = {
-      monitor = [
+      /*monitor = [
         "eDP-1, 3072x1920@120, 0x0, 1.6"
       ];
       
@@ -400,7 +404,7 @@ in {
         ", XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
         ", XF86MonBrightnessUp, exec, brightnessctl set 5%+"
         ", XF86MonBrightnessDown, exec, brightnessctl set 5%-"
-      ];
+      ];*/
     };
   };
 
