@@ -3,7 +3,7 @@
     (import (builtins.fetchGit {
       url = "https://github.com/nix-community/nix-vscode-extensions";
       ref = "refs/heads/master";
-      rev = "66aeb00dbf70ce532322ca13049c21f1ae646313";
+      rev = "2241998e360c5af266a195b78e905f4dba18f5fb";
     })).extensions.${stdenv.hostPlatform.system};
 in {
   imports = [
@@ -64,6 +64,7 @@ in {
       tirith
       cheat
       tealdeer
+      lsd
 
       htop
       btop
@@ -93,7 +94,7 @@ in {
       glow
       yazi
       
-      libreoffice-fresh
+      libreoffice
       hunspell
       hunspellDicts.pt_PT
       hunspellDicts.en_GB-ise
@@ -108,7 +109,7 @@ in {
       thunderbird
       unstable.telegram-desktop
       teams-for-linux
-      zotero
+      # zotero
       slack
       discord
       pympress
@@ -208,6 +209,7 @@ in {
         mmamba_update="mmamba activate general && mmamba update --all -y -c conda-forge && mmamba activate space && mmamba update --all -y -c conda-forge && mmamba activate gurobi_solver && mmamba update --all -y -c conda-forge && mmamba activate yafs && mmamba update --all -y -c conda-forge";
         update_all="flake_update && rebuild && mmamba_update && flatpak update -y && zplug update";
         projecteur="QT_QPA_PLATFORM=xcb projecteur -D abc8:ca08";
+        ls="lsd";
       };
 
       initContent=''
@@ -297,6 +299,7 @@ in {
       enable = true;
       package = unstable.atuin;
       enableZshIntegration = true;
+      flags = [ "--disable-ctrl-r" ];
       settings = {
         auto_sync = true;
         sync_frequency = "5m";
