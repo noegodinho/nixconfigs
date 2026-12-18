@@ -3,7 +3,7 @@
     (import (builtins.fetchGit {
       url = "https://github.com/nix-community/nix-vscode-extensions";
       ref = "refs/heads/master";
-      rev = "0eae9235f20ccd29ec2c5e6501d3afe8465ca415";
+      rev = "d18274138e145607fb6e1a577fa9b811ad4621ca";
     })).extensions.${stdenv.hostPlatform.system};
 in {
   imports = [
@@ -111,7 +111,7 @@ in {
       teams-for-linux
       # zotero
       slack
-      discord
+      unstable.discord
       pympress
       maestral
       rclone
