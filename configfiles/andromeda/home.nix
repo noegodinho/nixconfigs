@@ -3,7 +3,7 @@
     (import (builtins.fetchGit {
       url = "https://github.com/nix-community/nix-vscode-extensions";
       ref = "refs/heads/master";
-      rev = "d18274138e145607fb6e1a577fa9b811ad4621ca";
+      rev = "1ef3badaf897c0379b9e1850b981aeb619e5e105";
     })).extensions.${stdenv.hostPlatform.system};
 in {
   imports = [
@@ -109,7 +109,7 @@ in {
       thunderbird
       unstable.telegram-desktop
       teams-for-linux
-      # zotero
+      # unstable.zotero
       slack
       unstable.discord
       pympress
